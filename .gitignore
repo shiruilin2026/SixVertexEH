@@ -1,0 +1,14 @@
+/.lake/
+/.replay/
+__pycache__/
+.DS_Store
+*.jsonl
+*.olean*
+*.ilean
+*.ir
+*.log
+*.zip
+*.aux
+*.out
+*.toc
+*.synctex.gz

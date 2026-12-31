@@ -1,0 +1,46 @@
+name = "SixVertexProofs"
+version = "0.1.0"
+defaultTargets = ["SixVertexEH", "Verification"]
+restoreAllArtifacts = true
+# The verified files use classic Lean imports for the whole development.
+allowNonModules = true
+weakLeanArgs = ["-j2"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "ErdosHajnal"
+git = "https://github.com/dct-cell/graph-theory-results"
+rev = "a3a690cb91b5e7598a9222cd6c4045dc8edc2e20"
+subDir = "erdos-hajnal/lean"
+
+[[lean_lib]]
+name = "SixVertexEH"
+roots = [
+  "SixVertexEH", "ProofCommon", "ProofGraphs", "Joint",
+  "Proof01", "Proof02", "Proof03", "Proof04", "Proof05",
+  "Proof06", "Proof07", "Proof08", "Proof09", "Proof10",
+  "Proof11", "Proof12", "Proof13", "Proof14", "Proof15",
+  "Proof16", "Proof17", "Proof18", "Proof19", "Proof20",
+  "Proof21", "Proof22", "Proof23", "Proof24", "Proof25",
+  "Proof26", "Proof27", "Proof28", "Proof29", "Proof30", "AllResults"
+]
+
+# Loaded in a second environment to avoid name collisions with the proofs.
+[[lean_lib]]
+name = "ReferenceDefs"
+
+[[lean_lib]]
+name = "Verification"
+roots = ["StatementCheck", "SignatureAudit", "DefinitionAudit", "BoundaryChecks", "DependencyCheck"]
+needs = ["@/ReferenceDefs", "@/SixVertexEH"]
